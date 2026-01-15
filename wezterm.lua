@@ -10,7 +10,7 @@ local config = wezterm.config_builder()
 -- config.color_scheme = 'Afterglow (Gogh)'
 config.color_scheme = 'Arthur (Gogh)'
 
-config.window_background_opacity = 0.8
+config.window_background_opacity = 0.85
 
 config.leader = { key = 'a', mods = 'CTRL', timeout_milliseconds = 1000 }
 config.keys = {

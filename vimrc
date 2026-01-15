@@ -57,6 +57,7 @@ set lazyredraw
 set nu " number lines
 noremap <leader>s :set number!<CR>
 set scrolloff=5 " show lines above and below cursor (when possible)
+set re=2 " fixes syntax highlighting for js
 
 " Plugin settings
 map <C-t> :NERDTreeToggle<CR>
