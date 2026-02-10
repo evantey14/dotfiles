@@ -7,10 +7,9 @@ local config = wezterm.config_builder()
 -- This is where you actually apply your config choices
 
 -- For example, changing the color scheme:
--- config.color_scheme = 'Afterglow (Gogh)'
-config.color_scheme = 'Arthur (Gogh)'
+config.color_scheme = 'flexoki-dark'
 
-config.window_background_opacity = 0.85
+config.window_background_opacity = 0.9
 
 config.leader = { key = 'a', mods = 'CTRL', timeout_milliseconds = 1000 }
 config.keys = {
