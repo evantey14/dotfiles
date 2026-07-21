@@ -101,7 +101,7 @@ wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_wid
 
 	local label
 	if custom and #custom > 0 then
-		label = icon .. " " .. custom -- your name wins, icon rides along
+		label = icon .. " [" .. custom .. "]" -- your name wins, icon rides along
 	else
 		label = pane_title -- no custom name → default behavior
 	end
