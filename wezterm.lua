@@ -79,7 +79,7 @@ config.keys = {
 	{ key = "LeftArrow", mods = "CMD|SHIFT", action = wezterm.action.MoveTabRelative(-1) },
 	{ key = "RightArrow", mods = "CMD|SHIFT", action = wezterm.action.MoveTabRelative(1) },
 	{
-		key = "E",
+		key = "R",
 		mods = "CMD|SHIFT",
 		action = wezterm.action.PromptInputLine({
 			description = "Rename tab",
