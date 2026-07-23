@@ -62,3 +62,41 @@
 [user]
     email = evantey14@gmail.com
     name = Evan Tey
+
+[commit]
+    verbose = true
+
+[branch]
+    sort = -committerdate
+
+[diff]
+    algorithm = histogram
+    colorMoved = plain
+    mnemonicPrefix = true
+    renames = true
+
+[fetch]
+    prune = true
+    pruneTags = true
+    all = true
+
+[tag]
+    sort = version:refname
+
+[init]
+    defaultBranch = main
+
+[help]
+    autocorrect = prompt
+
+[column]
+    ui = auto
+
+[rerere]
+    enabled = true
+    autoupdate = true
+
+[rebase]
+    autoSquash = true
+    autoStash = true
+    updateRefs = true
