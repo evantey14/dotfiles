@@ -84,3 +84,6 @@ ys() {
       command yarn sequelize "$@";;
   esac
 }
+
+alias g="git"
+alias wip="git commit -m \"wip\""
