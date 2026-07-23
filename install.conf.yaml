@@ -19,6 +19,9 @@
     ~/.i3status.conf: i3status.conf
     ~/.tmux.conf: tmux.conf
     ~/.wezterm.lua: wezterm.lua
+    ~/.config/nvim:
+        path: nvim/
+        create: true
     ~/.shell: shell/
     ~/.vim/bundle/Vundle.vim:
         path: vim/Vundle.vim
