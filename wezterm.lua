@@ -13,6 +13,9 @@ config.window_background_opacity = 0.9
 
 config.tab_max_width = 32 -- default 16; raise until your typical names fit
 
+-- lets apps like nvim see CMD-modified keys (kitty keyboard protocol)
+config.enable_kitty_keyboard = true
+
 config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 1000 }
 config.keys = {
 	-- pane management
@@ -90,6 +93,11 @@ config.keys = {
 			end),
 		}),
 	},
+
+	-- wezterm never encodes CMD-modified keys for the kitty protocol
+	-- (wezterm/wezterm#4589), so send the CSI-u sequence for super+shift+c
+	-- ourselves; nvim decodes it as <D-S-c>
+	{ key = "C", mods = "CMD|SHIFT", action = wezterm.action.SendString("\x1b[99;10u") },
 }
 
 -- Update tab titles to include Claude indicator

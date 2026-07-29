@@ -190,6 +190,16 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagn
 -- or just use <C-\><C-n> to exit terminal mode
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
+-- Cmd+Shift+C copies the current file name to the system clipboard.
+-- Requires the terminal to forward CMD keys (wezterm: enable_kitty_keyboard).
+local function copy_file_name()
+  local name = vim.fn.expand '%:.'
+  vim.fn.setreg('+', name)
+  vim.notify('Copied: ' .. name)
+end
+vim.keymap.set('n', '<D-C>', copy_file_name, { desc = 'Copy current file name' })
+vim.keymap.set('n', '<D-S-c>', copy_file_name, { desc = 'Copy current file name' })
+
 -- TIP: Disable arrow keys in normal mode
 -- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
 -- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
@@ -755,6 +765,8 @@ require('lazy').setup({
       require('mason-lspconfig').setup {
         ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
         automatic_installation = false,
+        -- oxlint/oxfmt are run via nvim-lint and conform; don't also attach them as LSP clients
+        automatic_enable = { exclude = { 'oxlint', 'oxfmt' } },
         handlers = {
           function(server_name)
             local server = servers[server_name] or {}
@@ -784,7 +796,7 @@ require('lazy').setup({
       },
     },
     opts = {
-      notify_on_error = false,
+      notify_on_error = true,
       format_on_save = function(bufnr)
         -- Disable "format_on_save lsp_fallback" for languages that don't
         -- have a well standardized coding style. You can add additional
@@ -799,12 +811,16 @@ require('lazy').setup({
           }
         end
       end,
+      formatters = {
+        -- Only pick biome when the project actually has a biome config
+        biome = { require_cwd = true },
+      },
       formatters_by_ft = {
         lua = { 'stylua' },
-        javascript = { 'oxfmt' },
-        javascriptreact = { 'oxfmt' },
-        typescript = { 'oxfmt' },
-        typescriptreact = { 'oxfmt' },
+        javascript = { 'biome', 'oxfmt', stop_after_first = true },
+        javascriptreact = { 'biome', 'oxfmt', stop_after_first = true },
+        typescript = { 'biome', 'oxfmt', stop_after_first = true },
+        typescriptreact = { 'biome', 'oxfmt', stop_after_first = true },
         -- Conform can also run multiple formatters sequentially
         -- python = { "isort", "black" },
         --

@@ -5,6 +5,17 @@ return {
     event = { 'BufReadPre', 'BufNewFile' },
     config = function()
       local lint = require 'lint'
+
+      -- Prefer the project's own oxlint (the version CI runs); fall back to PATH (e.g. Mason's).
+      lint.linters.oxlint.cmd = function()
+        local local_bin = vim.fs.find('node_modules/.bin/oxlint', {
+          upward = true,
+          path = vim.fs.dirname(vim.api.nvim_buf_get_name(0)),
+          stop = vim.env.HOME,
+        })[1]
+        return local_bin or 'oxlint'
+      end
+
       lint.linters_by_ft = {
         javascript = { 'oxlint' },
         javascriptreact = { 'oxlint' },
@@ -54,7 +65,26 @@ return {
           -- avoid superfluous noise, notably within the handy LSP pop-ups that
           -- describe the hovered symbol using Markdown.
           if vim.bo.modifiable then
-            lint.try_lint()
+            -- Skip linters whose executable can't be found, instead of erroring (ENOENT)
+            local names = lint.linters_by_ft[vim.bo.filetype] or {}
+            names = vim.tbl_filter(function(name)
+              local cmd = lint.linters[name].cmd
+              if type(cmd) == 'function' then
+                cmd = cmd()
+              end
+              return vim.fn.executable(cmd) == 1
+            end, names)
+            -- Use the project's oxlint config if there is one (also matches the
+            -- non-dotted `oxlintrc.json` some repos use with an explicit -c in CI)
+            if vim.tbl_contains(names, 'oxlint') then
+              local conf = vim.fs.find({ '.oxlintrc.json', 'oxlintrc.json' }, {
+                upward = true,
+                path = vim.fs.dirname(vim.api.nvim_buf_get_name(0)),
+                stop = vim.env.HOME,
+              })[1]
+              lint.linters.oxlint.args = conf and { '--format', 'github', '-c', conf } or { '--format', 'github' }
+            end
+            lint.try_lint(names)
           end
         end,
       })
