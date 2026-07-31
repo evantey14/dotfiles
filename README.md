@@ -49,12 +49,13 @@ brew install dotenvx eza fd fnm fzf gh htop jq mactop neovim ripgrep sl tldr tmu
 ### Brew
 
 ```sh
-brew install --cask 1password 1password-cli betterdisplay claude-code raycast rectangle stats wezterm
+brew install --cask 1password 1password-cli betterdisplay claude-code codex raycast rectangle stats wezterm
 ```
 
 - [1Password](https://1password.com) (app + cli)
 - [BetterDisplay](https://github.com/waydabber/BetterDisplay)
 - [Claude Code](https://claude.com/claude-code)
+- [Codex](https://chatgpt.com/codex/)
 - [Raycast](https://raycast.com)
 - [Rectangle](https://rectangleapp.com)
 - [Stats](https://github.com/exelban/stats)
