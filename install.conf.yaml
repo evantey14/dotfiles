@@ -19,6 +19,9 @@
     ~/.i3status.conf: i3status.conf
     ~/.tmux.conf: tmux.conf
     ~/.wezterm.lua: wezterm.lua
+    ~/.config/ghostty/config:
+        path: ghostty.conf
+        create: true
     ~/.config/nvim:
         path: nvim/
         create: true
