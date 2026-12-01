@@ -47,7 +47,7 @@ lua/custom/plugins/   -- place for your own plugin specs — currently NOT loade
 - **LSP config** — [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig): go-to-definition, references, rename, diagnostics via language servers (`lua_ls`, `ts_ls`, `denols` — the last two are scoped by project markers so they never fight over JS/TS files)
 - **Tool installer** — [mason.nvim](https://github.com/mason-org/mason.nvim): auto-installs the language servers, formatters, and linters above
 - **Completion** — [blink.cmp](https://github.com/saghen/blink.cmp): as-you-type autocompletion and signature help, with [LuaSnip](https://github.com/L3MON4D3/LuaSnip) for snippets
-- **Formatting** — [conform.nvim](https://github.com/stevearc/conform.nvim): format on save (`stylua` for Lua, `oxfmt` for JS/TS; project-local binaries preferred)
+- **Formatting** — [conform.nvim](https://github.com/stevearc/conform.nvim): format on save (`stylua` for Lua, `bun fmt` for JS/TS in projects with a `bunfig.toml`, otherwise `oxfmt`; project-local binaries preferred)
 - **Linting** — [nvim-lint](https://github.com/mfussenegger/nvim-lint): runs `oxlint` on JS/TS and shows results as diagnostics
 - **File explorer** — [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim): sidebar file tree with git status (the NERDTree of Neovim)
 - **Syntax** — [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter): structure-aware highlighting and indentation (uses the new `main` branch, so most online tutorials show an older, incompatible setup style)

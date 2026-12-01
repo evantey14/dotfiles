@@ -812,15 +812,23 @@ require('lazy').setup({
         end
       end,
       formatters = {
-        -- Only pick biome when the project actually has a biome config
-        biome = { require_cwd = true },
+        -- Bun's built-in formatter, only for projects with a bunfig.toml
+        bun_fmt = {
+          command = 'bun',
+          args = { 'fmt', '--no-script', '--stdin-filepath', '$FILENAME' },
+          stdin = true,
+          cwd = function(...)
+            return require('conform.util').root_file { 'bunfig.toml' }(...)
+          end,
+          require_cwd = true,
+        },
       },
       formatters_by_ft = {
         lua = { 'stylua' },
-        javascript = { 'biome', 'oxfmt', stop_after_first = true },
-        javascriptreact = { 'biome', 'oxfmt', stop_after_first = true },
-        typescript = { 'biome', 'oxfmt', stop_after_first = true },
-        typescriptreact = { 'biome', 'oxfmt', stop_after_first = true },
+        javascript = { 'bun_fmt', 'oxfmt', stop_after_first = true },
+        javascriptreact = { 'bun_fmt', 'oxfmt', stop_after_first = true },
+        typescript = { 'bun_fmt', 'oxfmt', stop_after_first = true },
+        typescriptreact = { 'bun_fmt', 'oxfmt', stop_after_first = true },
         -- Conform can also run multiple formatters sequentially
         -- python = { "isort", "black" },
         --
