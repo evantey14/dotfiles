@@ -1012,12 +1012,17 @@ require('lazy').setup({
     config = function()
       local ts = require 'nvim-treesitter'
 
+      -- Nunjucks is close enough to Django/Jinja templates: the htmldjango parser
+      -- highlights {% %}/{{ }} tags and injects HTML for everything else.
+      vim.filetype.add { extension = { njk = 'htmldjango' } }
+
       -- Parsers to keep installed. `:TSUpdate` (the build step) also installs/updates these.
       ts.install {
         'bash',
         'c',
         'diff',
         'html',
+        'htmldjango',
         'lua',
         'luadoc',
         'markdown',

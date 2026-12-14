@@ -22,6 +22,9 @@
     ~/.config/ghostty/config:
         path: ghostty.conf
         create: true
+    ~/.config/rex/init.lua:
+        path: rex/init.lua
+        create: true
     ~/.config/nvim:
         path: nvim/
         create: true
