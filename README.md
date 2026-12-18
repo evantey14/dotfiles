@@ -49,7 +49,7 @@ brew install dotenvx eza fd fnm fzf gh htop jq mactop neovim ripgrep sl tldr tmu
 ### Brew
 
 ```sh
-brew install --cask 1password 1password-cli betterdisplay claude-code codex ghostty raycast rectangle stats wezterm
+brew install --cask 1password 1password-cli betterdisplay claude-code codex ghostty raycast stats wezterm
 ```
 
 - [1Password](https://1password.com) (app + cli)
@@ -58,7 +58,6 @@ brew install --cask 1password 1password-cli betterdisplay claude-code codex ghos
 - [Codex](https://chatgpt.com/codex/)
 - [Ghostty](https://ghostty.org)
 - [Raycast](https://raycast.com)
-- [Rectangle](https://rectangleapp.com)
 - [Stats](https://github.com/exelban/stats)
 - [WezTerm](https://wezterm.org)
 
