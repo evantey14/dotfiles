@@ -10,7 +10,10 @@ Leader is `<Space>` — pause after it (or any prefix) and which-key shows every
 | `<Space>sg` | grep the project |
 | `<Space><Space>` | switch between open buffers |
 | `<C-t>` | toggle file tree (`\` reveals current file) |
-| `grd` | go to definition (`<C-o>` to jump back) |
+| `grd` | go to definition |
+| `grD` | go to definition in a new tab (`gt`/`gT` to switch tabs — `<C-o>` won't cross tabs) |
+| `<C-o>` / `<C-i>` | jump back / forward through the jumplist — how you return after a `grd` (`:jumps` lists it) |
+| `<C-^>` | toggle to the previously edited file |
 | `grr` | find references |
 | `grn` | rename symbol |
 | `gra` | code action |

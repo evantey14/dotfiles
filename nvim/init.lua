@@ -590,9 +590,12 @@ require('lazy').setup({
           --  To jump back, press <C-t>.
           map('grd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
 
-          -- WARN: This is not Goto Definition, this is Goto Declaration.
-          --  For example, in C this would take you to the header.
-          map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
+          -- Like grd, but open the definition in a new tab (reuses a tab if
+          -- the file is already open in one). Replaces the default
+          -- go-to-declaration mapping.
+          map('grD', function()
+            require('telescope.builtin').lsp_definitions { jump_type = 'tab drop' }
+          end, 'Goto [D]efinition in new tab')
 
           -- Fuzzy find all the symbols in your current document.
           --  Symbols are things like variables, functions, types, etc.
