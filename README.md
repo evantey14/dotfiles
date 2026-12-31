@@ -21,7 +21,7 @@ Things to install on a fresh machine. Not automated (yet) — dotbot's
 ### Brew
 
 ```sh
-brew install dotenvx eza fd fnm fzf gh htop jq mactop neovim ripgrep sl tldr tmux uv
+brew install dotenvx eza fd fnm fzf gh htop jq mactop neovim ripgrep sl tldr uv
 ```
 
 - [`dotenvx`](https://dotenvx.com) (need to add a tap)
@@ -37,7 +37,6 @@ brew install dotenvx eza fd fnm fzf gh htop jq mactop neovim ripgrep sl tldr tmu
 - [`ripgrep`](https://github.com/BurntSushi/ripgrep)
 - [`sl`](https://github.com/mtoyoda/sl)
 - [`tldr`](https://tldr.sh)
-- [`tmux`](https://github.com/tmux/tmux)
 - [`uv`](https://docs.astral.sh/uv/)
 
 ### Other
@@ -49,14 +48,13 @@ brew install dotenvx eza fd fnm fzf gh htop jq mactop neovim ripgrep sl tldr tmu
 ### Brew
 
 ```sh
-brew install --cask 1password 1password-cli betterdisplay claude-code codex ghostty raycast stats wezterm
+brew install --cask 1password 1password-cli betterdisplay claude-code codex raycast stats wezterm
 ```
 
 - [1Password](https://1password.com) (app + cli)
 - [BetterDisplay](https://github.com/waydabber/BetterDisplay)
 - [Claude Code](https://claude.com/claude-code)
 - [Codex](https://chatgpt.com/codex/)
-- [Ghostty](https://ghostty.org)
 - [Raycast](https://raycast.com)
 - [Stats](https://github.com/exelban/stats)
 - [WezTerm](https://wezterm.org)
@@ -69,7 +67,9 @@ brew install --cask 1password 1password-cli betterdisplay claude-code codex ghos
 - [Docker](https://docker.com)
 - [Dropbox](https://dropbox.com)
 - [Obsidian](https://obsidian.md)
+- [Rex](https://www.superlogical.com/rex)
 - [Signal](https://signal.org)
 - [Spotify](https://spotify.com)
+- [Tailscale](https://tailscale.com)
 - [Whatsapp](https://whatsapp.com)
 - [Wireguard](https://wireguard.com)
